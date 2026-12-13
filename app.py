@@ -309,6 +309,39 @@ div.stButton > button:hover {{
     color: {DARK} !important;
 }}
 
+
+/* DATAFRAME TOOLBAR ICON VISIBILITY */
+[data-testid="stElementToolbar"],
+[data-testid="stElementToolbar"] *,
+[data-testid="stDataFrame"] [role="toolbar"],
+[data-testid="stDataFrame"] [role="toolbar"] * {{
+    visibility: visible !important;
+    opacity: 1 !important;
+}}
+
+[data-testid="stElementToolbar"] button,
+[data-testid="stDataFrame"] [role="toolbar"] button {{
+    background: #FFF9ED !important;
+    color: #651020 !important;
+    border: 1px solid #D5A642 !important;
+}}
+
+[data-testid="stElementToolbar"] svg,
+[data-testid="stDataFrame"] [role="toolbar"] svg {{
+    color: #651020 !important;
+    fill: #651020 !important;
+    stroke: #651020 !important;
+    opacity: 1 !important;
+}}
+
+/* Keep Streamlit's dataframe action icons legible on the cream theme */
+[data-testid="stDataFrame"] button svg,
+[data-testid="stDataFrame"] [data-testid*="Toolbar"] svg {{
+    color: #651020 !important;
+    fill: #651020 !important;
+    stroke: #651020 !important;
+}}
+
 /* DATAFRAMES */
 
 [data-testid="stDataFrame"] {{

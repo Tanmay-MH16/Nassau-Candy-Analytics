@@ -1,75 +1,77 @@
-# Nassau Candy – Sales Analytics Dashboard
+# Nassau Candy — Product Line Profitability & Margin Performance Analysis
 
-An interactive data analytics dashboard built using Python and Streamlit to explore Nassau Candy sales performance, product performance, regional sales and business trends.
+An interactive Streamlit analytics dashboard for the Nassau Candy internship project. The application analyzes product profitability, gross margin, revenue/profit contribution, regional/division performance, cost diagnostics, sales trends and margin volatility.
 
-## Project Overview
-
-This project transforms sales data into meaningful business insights through interactive visualizations, KPIs and filters.
-
-## Features
-
-- Executive Overview
-- Product Intelligence
-- Regional Analysis
-- Sales Trends
-- Data Explorer
-- Global filters across dashboard pages
-- Search across dataset columns
-- Download filtered data as CSV
-- Interactive charts and KPI cards
-
-## Technologies Used
-
-- Python
-- Streamlit
-- Pandas
-- Plotly
-
-## Project Structure
+## Project structure
 
 ```text
-Nassau_candy_Analytics_project/
+Nassau_Candy_Complete_Project/
 ├── app.py
 ├── dashboard_utils.py
 ├── requirements.txt
 ├── README.md
 ├── assets/
+│   └── nassau_candy_logo_transparent.png
 ├── data/
-└── pages/
-    ├── 1_Executive_Overview.py
-    ├── 2_Product_Intelligence.py
-    ├── 3_Regional_Analysis.py
-    ├── 4_sales_trends.py
-    └── 5_Data_Explorer.py
+│   └── nassau_candy_cleaned.csv
+├── pages/
+│   ├── 1_Executive_Overview.py
+│   ├── 2_Product_Intelligence.py
+│   ├── 3_Regional_Analysis.py
+│   ├── 4_sales_trends.py
+│   └── 5_Data_Explorer.py
+├── reports/
+│   ├── research_report.md
+│   ├── executive_summary.md
+│   └── data_dictionary.md
+└── reference/
+    └── factory_mapping_template.csv
 ```
 
-## Installation and Setup
+## Run locally
 
-1. Clone or download this repository.
-2. Open the project folder in VS Code.
-3. Install the required libraries:
+1. Extract the ZIP.
+2. Open this folder in VS Code.
+3. Create and activate a virtual environment (recommended).
+4. Install dependencies:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-4. Run the dashboard:
+5. Start the dashboard:
 
 ```bash
 streamlit run app.py
 ```
 
-## Dashboard Pages
+## Dashboard pages
 
-1. Executive Overview – Overall business performance.
-2. Product Intelligence – Product sales and profit analysis.
-3. Regional Analysis – Regional and country performance.
-4. Sales Trends – Monthly, quarterly and yearly trends.
-5. Data Explorer – Dataset search, inspection and CSV export.
+1. **Executive Overview** — overall sales, gross profit, orders, gross margin and profit per unit.
+2. **Product Intelligence** — sales/profit rankings, product margin leaderboard, revenue/profit contribution, Pareto analysis and cost-vs-sales diagnostics.
+3. **Regional Analysis** — regional contribution, division revenue/profit comparison and gross-margin distribution.
+4. **Sales Trends** — monthly, quarterly and yearly sales, units sold, monthly gross-margin trend and product margin volatility.
+5. **Data Explorer** — searchable filtered data, data-quality overview and CSV export.
 
-## Project Objective
+## Global interactive controls
 
-To analyze sales data, identify business trends and present useful insights through an interactive dashboard.
+- Division, region, country, shipping and product filters.
+- Product search.
+- Order-date range slider.
+- Margin-risk threshold and optional low-margin-only filter.
+- Plotly scroll zoom, drag-to-zoom and double-click reset.
+
+## Data notes and limitations
+
+- The included dataset has 10,194 records and 18 source columns. Product labels and division labels are standardized in the included CSV; numeric business values are retained.
+- Order and ship dates are stored in day-month-year format and parsed with day-first handling.
+- Gross Margin (%) = Gross Profit / Sales × 100. Profit per Unit = Gross Profit / Units. Revenue and profit contribution are product totals divided by the corresponding grand total.
+- The supplied dataset does not contain a factory/manufacturing-site field or factory coordinates. A blank mapping template is included in `reference/`. Factory-product correlation and a factory location map must be completed only after the official factory mapping/coordinate data is provided; no factory assignments have been invented.
+- The app's margin-risk filter is optional and off by default. Adjust the threshold in the sidebar and enable “Show only records below threshold” to isolate lower-margin records.
+
+## Internship submission deliverables
+
+The `reports/` folder contains a research-report draft, one-page executive-summary draft, data dictionary and submission checklist. Review the findings and complete the factory section when source mapping data is available. The explanation video, internship feedback video and submission form are separate deliverables and are not generated by this code ZIP.
 
 ## Author
 

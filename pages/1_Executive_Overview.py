@@ -48,7 +48,7 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-a, b, d, e = st.columns(4)
+a, b, d, e, f = st.columns(5)
 
 with a:
     metric("Total Sales", f"{total_sales:,.2f}")
@@ -61,6 +61,11 @@ with d:
 
 with e:
     metric("Gross Margin", f"{margin:.2f}%")
+
+with f:
+    total_units = df[c["quantity"]].sum() if c.get("quantity") else 0
+    profit_per_unit = total_profit / total_units if total_units else 0
+    metric("Profit per Unit", f"{profit_per_unit:,.2f}")
 
 # ==========================================
 # PRODUCT AND REGION ANALYSIS
@@ -120,10 +125,7 @@ with a:
             automargin=True
         )
 
-        st.plotly_chart(
-            chart_layout(fig, "Top 10 Products"),
-            use_container_width=True
-        )
+        render_chart(fig, "Top 10 Products")
 
 # REGIONAL CONTRIBUTION
 
@@ -165,10 +167,7 @@ with b:
             )
         )
 
-        st.plotly_chart(
-            chart_layout(fig, "Sales by Region"),
-            use_container_width=True
-        )
+        render_chart(fig, "Sales by Region")
 
 # ==========================================
 # MONTHLY SALES TREND
@@ -233,7 +232,4 @@ if c["date"]:
             rangemode="tozero"
         )
 
-        st.plotly_chart(
-            chart_layout(fig, "Monthly Sales Trend"),
-            use_container_width=True
-        )
+        render_chart(fig, "Monthly Sales Trend")

@@ -77,10 +77,7 @@ fig.update_yaxes(
     rangemode="tozero"
 )
 
-st.plotly_chart(
-    chart_layout(fig, "Monthly Sales Trend"),
-    use_container_width=True
-)
+render_chart(fig, "Monthly Sales Trend")
 
 # ==========================================
 # YEARLY SALES
@@ -123,10 +120,7 @@ fig.update_yaxes(
     rangemode="tozero"
 )
 
-st.plotly_chart(
-    chart_layout(fig, "Yearly Sales"),
-    use_container_width=True
-)
+render_chart(fig, "Yearly Sales")
 
 # ==========================================
 # QUARTERLY SALES
@@ -169,10 +163,7 @@ fig.update_yaxes(
     rangemode="tozero"
 )
 
-st.plotly_chart(
-    chart_layout(fig, "Quarterly Sales"),
-    use_container_width=True
-)
+render_chart(fig, "Quarterly Sales")
 
 # ==========================================
 # MONTHLY UNITS SOLD
@@ -215,7 +206,45 @@ if c["quantity"]:
         rangemode="tozero"
     )
 
-    st.plotly_chart(
-        chart_layout(fig, "Monthly Units Sold"),
-        use_container_width=True
+    render_chart(fig, "Monthly Units Sold")
+
+# ==========================================
+# PRODUCT MARGIN VOLATILITY
+# ==========================================
+
+if c.get("profit") and c.get("product") and c.get("sales"):
+    st.markdown(
+        '<div class="section-heading">Product Margin Volatility</div>',
+        unsafe_allow_html=True
     )
+    margin_data = data.dropna(subset=[date_col, c["product"], sales, c["profit"]]).copy()
+    margin_data["Month"] = margin_data[date_col].dt.to_period("M").astype(str)
+    monthly_product = (
+        margin_data.groupby([c["product"], "Month"], as_index=False)
+        .agg({sales: "sum", c["profit"]: "sum"})
+    )
+    monthly_product["Monthly Margin (%)"] = (
+        monthly_product[c["profit"]] / monthly_product[sales].replace(0, float("nan")) * 100
+    )
+    volatility = (
+        monthly_product.groupby(c["product"])["Monthly Margin (%)"]
+        .agg([("Margin Volatility (Std Dev)", "std"), ("Average Monthly Margin (%)", "mean"), ("Months Observed", "count")])
+        .reset_index()
+        .sort_values("Margin Volatility (Std Dev)", ascending=False)
+    )
+    st.caption("Margin volatility is measured as the standard deviation of each product's monthly gross margin. Higher values indicate less stable margins; products with fewer than two observed months have no standard deviation.")
+    st.dataframe(volatility, use_container_width=True, hide_index=True, column_config={
+        "Margin Volatility (Std Dev)": st.column_config.NumberColumn("Margin Volatility (percentage points)", format="%.3f"),
+        "Average Monthly Margin (%)": st.column_config.NumberColumn("Average Monthly Margin", format="%.2f%%"),
+        "Months Observed": st.column_config.NumberColumn("Months Observed", format="%d")
+    })
+    if not monthly_product.empty:
+        overall_monthly = (
+            margin_data.groupby("Month", as_index=False)
+            .agg({sales: "sum", c["profit"]: "sum"})
+        )
+        overall_monthly["Gross Margin (%)"] = overall_monthly[c["profit"]] / overall_monthly[sales].replace(0, float("nan")) * 100
+        margin_fig = px.line(overall_monthly, x="Month", y="Gross Margin (%)", markers=True)
+        margin_fig.update_traces(line=dict(color=RED, width=3), marker=dict(color=GOLD, size=8))
+        render_chart(margin_fig, "Monthly Gross Margin Trend")
+
